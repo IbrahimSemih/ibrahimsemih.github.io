@@ -1,0 +1,102 @@
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap;
+  src: url("fonts/Barlow-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap;
+  src: url("fonts/Barlow-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap;
+  src: url("fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+
+:root {
+  --tape: #F2C14E;   /* the icon's yellow */
+  --ink: #1C2B36;    /* text */
+  --blade: #556672;  /* secondary text */
+  --zinc: #E8EDEF;   /* page background */
+  --line: #C9D3D8;   /* rules */
+  --sheet: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--zinc);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "Barlow", system-ui, sans-serif;
+}
+
+.sheet {
+  max-width: 44rem;
+  margin: 0 auto;
+  background: var(--sheet);
+  padding: 0 1.25rem 2.5rem;
+}
+@media (min-width: 46rem) {
+  body { padding: 2.5rem 1rem 1rem; }
+  .sheet { padding: 0 3rem 3rem; border-radius: 4px;
+           box-shadow: 0 1px 0 var(--line); }
+}
+
+/* The one flourish: a strip of tape measure across the top of the sheet. */
+.tape {
+  height: 1.5rem;
+  margin: 0 -1.25rem 2rem;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 48px) 0 0 / 100% 0.85rem no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 12px) 0 0 / 100% 0.45rem no-repeat,
+    var(--tape);
+}
+@media (min-width: 46rem) {
+  .tape { margin: 0 -3rem 2.5rem; border-radius: 4px 4px 0 0; }
+}
+
+.brand { display: flex; align-items: center; gap: 0.625rem; }
+.brand img { width: 2.5rem; height: 2.5rem; display: block; }
+.brand span {
+  font: 700 1.625rem/1 "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+h1, h2 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+         font-weight: 700; line-height: 1.1; }
+h1 { font-size: clamp(2.5rem, 9vw, 3.5rem); margin: 1.5rem 0 0.25rem; }
+h2 { font-size: 1.5rem; margin: 2.25rem 0 0.5rem; }
+.updated { color: var(--blade); margin: 0 0 1.5rem; }
+
+p, ul { margin: 0 0 1rem; max-width: 38rem; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: 0.35rem; }
+li::marker { color: var(--blade); }
+
+.short {
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 1rem 1.25rem 0.25rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.short h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+.short ul { list-style: none; padding: 0; display: grid; gap: 0 1.5rem; }
+@media (min-width: 34rem) { .short ul { grid-template-columns: 1fr 1fr; } }
+.short li { font-weight: 600; padding-left: 1.5rem; position: relative; }
+.short li::before {
+  content: ""; position: absolute; left: 0; top: 0.3em;
+  width: 1rem; height: 1rem; border-radius: 3px;
+  background: var(--tape) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231C2B36' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+a { color: var(--ink); text-decoration-thickness: 2px;
+    text-underline-offset: 3px; text-decoration-color: var(--blade); }
+a:hover { text-decoration-color: var(--ink); }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px;
+                  border-radius: 2px; }
+
+.contact { border-top: 1px solid var(--line); margin-top: 2.5rem;
+           padding-top: 0.25rem; }
+.contact a { font-weight: 600; overflow-wrap: anywhere; }
+
+.colophon { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 2rem;
+            color: var(--blade); font-size: 0.9375rem; }
+
+/* Support page */
+h3 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.25rem; }
+h3 + p { margin-top: 0; }
+.steps { color: var(--ink); font-weight: 600; }
+
+.colophon a { color: var(--blade); margin-right: 1rem; }
