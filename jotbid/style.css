@@ -6,7 +6,7 @@
   src: url("fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
 
 :root {
-  --tape: #F2C14E;   /* the icon's yellow */
+  --tape: #FFC629;   /* the app's yellow */
   --ink: #1C2B36;    /* text */
   --blade: #556672;  /* secondary text */
   --zinc: #E8EDEF;   /* page background */
